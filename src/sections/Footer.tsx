@@ -1,17 +1,28 @@
-import { motion } from 'framer-motion';
-import { 
-  HardHat, 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Facebook, 
-  Instagram, 
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  HardHat,
+  Phone,
+  Mail,
+  MapPin,
+  Facebook,
+  Instagram,
   Linkedin,
   ArrowUp,
   MessageCircle
 } from 'lucide-react';
 
 const Footer = () => {
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 400);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -223,17 +234,22 @@ const Footer = () => {
       </div>
 
       {/* Scroll to Top Button */}
-      <motion.button
-        onClick={scrollToTop}
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        whileHover={{ scale: 1.1, y: -5 }}
-        whileTap={{ scale: 0.9 }}
-        className="fixed bottom-6 right-6 w-12 h-12 bg-safety hover:bg-safety-dark text-white rounded-full shadow-lg shadow-safety/30 flex items-center justify-center transition-colors z-40"
-        aria-label="Volver arriba"
-      >
-        <ArrowUp className="w-5 h-5" />
-      </motion.button>
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            onClick={scrollToTop}
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0 }}
+            whileHover={{ scale: 1.1, y: -5 }}
+            whileTap={{ scale: 0.9 }}
+            className="fixed bottom-6 right-6 w-12 h-12 bg-safety hover:bg-safety-dark text-white rounded-full shadow-lg shadow-safety/30 flex items-center justify-center transition-colors z-40"
+            aria-label="Volver arriba"
+          >
+            <ArrowUp className="w-5 h-5" />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </footer>
   );
 };

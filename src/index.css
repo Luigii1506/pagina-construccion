@@ -57,7 +57,7 @@
 
 @layer components {
   .section-container {
-    @apply w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16;
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
   
   .section-padding {

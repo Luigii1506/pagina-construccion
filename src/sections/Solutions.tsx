@@ -11,6 +11,8 @@ import {
   HardHat,
   CheckCircle2,
   ArrowRight,
+  Zap,
+  Wind,
 } from 'lucide-react';
 
 const Solutions = () => {
@@ -21,8 +23,8 @@ const Solutions = () => {
     { icon: Building2, label: 'Construcción de Naves' },
     { icon: Wrench, label: 'Remodelación Industrial' },
     { icon: Factory, label: 'Mantenimiento Industrial' },
-    { icon: ZapIcon, label: 'Instalaciones Eléctricas' },
-    { icon: WindIcon, label: 'Aire Acondicionado Industrial' },
+    { icon: Zap, label: 'Instalaciones Eléctricas' },
+    { icon: Wind, label: 'Aire Acondicionado Industrial' },
   ];
 
   const residentialServices = [
@@ -64,7 +66,7 @@ const Solutions = () => {
   };
 
   return (
-    <section ref={sectionRef} className="section-padding bg-gray-50 relative overflow-hidden">
+    <section id="soluciones" ref={sectionRef} className="section-padding bg-gray-50 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-industrial/5 rounded-full blur-3xl" />
 
@@ -267,22 +269,5 @@ const Solutions = () => {
     </section>
   );
 };
-
-// Icon components
-function ZapIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-    </svg>
-  );
-}
-
-function WindIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2" />
-    </svg>
-  );
-}
 
 export default Solutions;

@@ -334,7 +334,7 @@ const Contact = () => {
           className="mt-12"
         >
           <div className="bg-white rounded-2xl overflow-hidden shadow-lg">
-            <div className="aspect-video w-full">
+            <div className="w-full h-72 lg:h-80">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d107893.03862665747!2d-117.038247!3d32.514946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d9390226587bd3%3A0x14724bafa4e62456!2sTijuana%2C%20B.C.%2C%20M%C3%A9xico!5e0!3m2!1ses!2sus!4v1700000000000!5m2!1ses!2sus"
                 width="100%"
